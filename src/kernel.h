@@ -445,4 +445,68 @@ static inline void hangman(void) {
   }
 }
 
+// number guessing game
+static inline void guess(void) {
+  int secret = (rand() % 100) + 1;
+  int attempts = 0;
+
+  printf("\nGuess the number (1-100)\n");
+
+  while (1) {
+    printf("Enter guess: ");
+    char buf[16];
+    read_input(buf, sizeof(buf));
+
+    int num = 0;
+    for (int i = 0; buf[i] >= '0' && buf[i] <= '9'; i++) {
+      num = num * 10 + (buf[i] - '0');
+    }
+
+    attempts++;
+
+    if (num < secret) {
+      printf("Too low!\n");
+    } else if (num > secret) {
+      printf("Too high!\n");
+    } else {
+      printf("Correct! Attempts: ");
+      printnum(attempts);
+      printf("\n\n");
+      break;
+    }
+  }
+}
+
+// rock paper scissors game
+static inline void rps(void) {
+  char *choices[] = {"rock", "paper", "scissors"};
+  int cpu = rand() % 3;
+
+  printf("\nRock Paper Scissors\n");
+  printf("Choose (rock, paper, scissors): ");
+
+  char buf[16];
+  read_input(buf, sizeof(buf));
+
+  int player = 0;
+  if (string_equals(buf, "paper")) {
+    player = 1;
+  } else if (string_equals(buf, "scissors")) {
+    player = 2;
+  }
+
+  printf("CPU chose: ");
+  printf(choices[cpu]);
+  printf("\n");
+
+  if (player == cpu) {
+    printf("Draw!\n\n");
+  } else if ((player == 0 && cpu == 2) || (player == 1 && cpu == 0) ||
+             (player == 2 && cpu == 1)) {
+    printf("You win!\n\n");
+  } else {
+    printf("You lose!\n\n");
+  }
+}
+
 #endif

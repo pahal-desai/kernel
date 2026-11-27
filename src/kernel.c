@@ -29,6 +29,8 @@ startshell:
     printf("exit - shuts down the system\n");
     printf("neofetch - displays system information\n");
     printf("hangman - play a mini hangman game!\n");
+    printf("guess - play number guessing game!\n");
+    printf("rps - play rock paper scissors!\n");
     printf("who made this - displays my name (ofc i had to do this ;D)\n");
     goto startshell;
   }
@@ -58,6 +60,14 @@ startshell:
   }
   if (string_equals(cmd, "hangman")) {
     hangman();
+    goto startshell;
+  }
+  if (string_equals(cmd, "guess")) {
+    guess();
+    goto startshell;
+  }
+  if (string_equals(cmd, "rps")) {
+    rps();
     goto startshell;
   }
   if (string_equals(cmd, "exit")) {
